@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sessão 1 — Thereza · Consultoria Débora Pimenta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF5EA;
+      --bg2: #F3EAD6;
+      --bg3: #EDE0C4;
+      --border: rgba(160, 118, 40, 0.2);
+      --gold: #A07428;
+      --gold-soft: #C49A3A;
+      --cream: #2C1A06;
+      --cream-dim: #4A3218;
+      --text: #3D2810;
+      --muted: #8A7258;
+      --tag-bg: rgba(160, 118, 40, 0.1);
+      --tag-text: #8A6420;
+      --green: #4A7A5A;
+      --green-soft: rgba(74, 122, 90, 0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 245, 234, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      height: 52px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold-soft); }
+    nav a.active { color: var(--cream); }
+
+    /* HERO */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 2rem 3rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .session-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-soft);
+    }
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 0.4rem; }
+
+    /* RECORDING BANNER */
+    .recording-banner {
+      max-width: 860px;
+      margin: 2rem auto 0;
+      padding: 0 2rem;
+    }
+    .recording-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .recording-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(196, 154, 58, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .recording-info { flex: 1; }
+    .recording-info p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .recording-info strong {
+      font-size: 0.9rem;
+      color: var(--cream);
+      font-weight: 500;
+    }
+    .btn-recording {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: #FAF5EA;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-recording:hover { background: var(--gold-soft); }
+
+    /* MAIN LAYOUT */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      margin-bottom: 1.25rem;
+    }
+    .section-header .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--cream);
+    }
+    .section-header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* FEEDBACK CARD */
+    .feedback-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+    }
+    .feedback-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.15;
+      position: absolute;
+      top: -0.5rem;
+      left: 1rem;
+      line-height: 1;
+    }
+    .feedback-text {
+      font-size: 0.92rem;
+      color: var(--cream-dim);
+      line-height: 1.75;
+      font-style: italic;
+    }
+    .feedback-placeholder {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    /* DIAGNOSTIC GRID */
+    .diag-grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .diag-block {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .diag-block-header {
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg3);
+    }
+    .diag-block-header .icon {
+      font-size: 1rem;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tag-bg);
+      border-radius: 6px;
+    }
+    .diag-block-header h3 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+    .diag-block-body {
+      padding: 1.1rem 1.25rem;
+    }
+    .diag-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .diag-list li {
+      font-size: 0.84rem;
+      color: var(--cream-dim);
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.55;
+    }
+    .diag-list li::before {
+      content: '·';
+      color: var(--gold);
+      position: absolute;
+      left: 0;
+      font-size: 1.1rem;
+      top: -1px;
+    }
+
+    /* FUNNEL STEPS */
+    .funnel-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .funnel-step {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 0.75rem;
+      align-items: start;
+    }
+    .funnel-step-line {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .funnel-step-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--tag-bg);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .funnel-step-connector {
+      width: 1px;
+      flex: 1;
+      min-height: 24px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+    .funnel-step-content {
+      padding-bottom: 1.5rem;
+    }
+    .funnel-step-content h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+    .funnel-step-content p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .funnel-step:last-child .funnel-step-connector { display: none; }
+    .funnel-step:last-child .funnel-step-content { padding-bottom: 0; }
+
+    /* PRICING TABLE */
+    .pricing-goals {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    @media (max-width: 540px) {
+      .pricing-goals { grid-template-columns: 1fr; }
+    }
+    .pricing-goal-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .pricing-goal-card .periodo {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .pricing-goal-card .valor {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold-soft);
+    }
+    .pricing-goal-card .sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* CHECKLIST */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .check-item:hover { border-color: rgba(196, 154, 58, 0.35); }
+    .check-item.done {
+      background: var(--green-soft);
+      border-color: rgba(74, 122, 90, 0.3);
+    }
+    .check-item.done .check-box { background: var(--green); border-color: var(--green); }
+    .check-item.done .check-box::after { content: '✓'; color: white; font-size: 0.7rem; font-weight: 700; }
+    .check-item.done .check-label { text-decoration: line-through; color: var(--muted); }
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .check-content { flex: 1; }
+    .check-label {
+      font-size: 0.87rem;
+      color: var(--cream);
+      font-weight: 500;
+      line-height: 1.4;
+      transition: all 0.2s;
+    }
+    .check-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+      line-height: 1.5;
+    }
+    .check-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-thereza { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+    .tag-debora { background: var(--tag-bg); color: var(--tag-text); }
+
+    /* NEXT SESSION */
+    .next-session-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .next-session-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .next-session-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--cream);
+    }
+    .date-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--tag-bg);
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      border: 1px solid rgba(196, 154, 58, 0.25);
+    }
+    .next-session-body {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .agenda-item {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+    }
+    .agenda-item .bullet { color: var(--gold); flex-shrink: 0; }
+    .agenda-item p { color: var(--cream-dim); line-height: 1.5; }
+
+    /* DRIVE BANNER */
+    .drive-banner {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+    .drive-banner:hover { border-color: rgba(196, 154, 58, 0.4); }
+    .drive-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(66, 133, 244, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+    .drive-info { flex: 1; }
+    .drive-info strong { font-size: 0.9rem; color: var(--cream); font-weight: 500; }
+    .drive-info p { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
+    .drive-arrow { color: var(--muted); font-size: 0.9rem; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg2);
+    }
+    footer span { color: var(--gold); }
+
+    /* PLACEHOLDER BANNER */
+    .placeholder-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-style: italic;
+      text-align: center;
+      padding: 0.6rem;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 2.5rem 1.25rem 2rem; }
+      main { padding: 2rem 1.25rem 4rem; }
+      .recording-banner { padding: 0 1.25rem; }
+      .recording-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#diagnostico" class="active">Diagnóstico</a>
+    <a href="#posicionamento">Posicionamento</a>
+    <a href="#precificacao">Precificação</a>
+    <a href="#comercial">Comercial</a>
+    <a href="#proximos-passos">Próximos Passos</a>
+    <a href="#proxima-sessao">Sessão 2</a>
+  </nav>
+
+  <div class="hero">
+    <p class="session-label">Consultoria · Sessão 1 · 26 jun 2026</p>
+    <h1>Thereza Siqueira<br /><em>Plie Studio</em></h1>
+    <div class="hero-meta">
+      <span>📍 Social Media · Dona de Agência</span>
+      <span>🗓 26 de junho de 2026</span>
+      <span>⏱ 2 horas</span>
+    </div>
+  </div>
+
+  <div class="recording-banner">
+    <div class="recording-card">
+      <div class="recording-icon">▶</div>
+      <div class="recording-info">
+        <strong>Gravação da Sessão 1</strong>
+        <p>Disponível no Drive · acesso exclusivo</p>
+      </div>
+      <a href="https://drive.google.com/drive/folders/1BcT3mr0rPmrIzf3oQl0kHlMx5cs6Mkn7?usp=drive_link" target="_blank" class="btn-recording">Assistir →</a>
+    </div>
+  </div>
+
+  <main>
+
+
+    <!-- DIAGNÓSTICO -->
+    <section id="diagnostico">
+      <div class="section-header">
+        <p class="eyebrow">O que vimos</p>
+        <h2>Diagnóstico Geral da Agência</h2>
+        <p>Uma leitura honesta de onde a operação está hoje e onde trava o crescimento.</p>
+      </div>
+      <div class="diag-grid">
+        <div class="diag-block">
+          <div class="diag-block-header">
+            <div class="icon">🏗</div>
+            <h3>Estrutura</h3>
+          </div>
+          <div class="diag-block-body">
+            <ul class="diag-list">
+              <li>Estrutura já existe, mas falta clareza de posicionamento e funil definido.</li>
+              <li>Muitos serviços oferecidos sem esteira organizada — o que dilui energia e dificulta escala.</li>
+              <li>Dependência quase total de indicações para novos clientes.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="diag-block">
+          <div class="diag-block-header">
+            <div class="icon">📲</div>
+            <h3>Presença Digital</h3>
+          </div>
+          <div class="diag-block-body">
+            <ul class="diag-list">
+              <li>Perfil pessoal e perfil da agência sem foco claro — os dois competem atenção sem estratégia definida.</li>
+              <li>Posta 1 a 2 vezes por semana, com semanas sem postar. Sem consistência, fica difícil construir autoridade.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSICIONAMENTO -->
+    <section id="posicionamento">
+      <div class="section-header">
+        <p class="eyebrow">Estratégia</p>
+        <h2>Posicionamento e Funil de Vendas</h2>
+        <p>A direção proposta para posicionar a Thereza como referência e criar um funil de entrada de clientes.</p>
+      </div>
+
+      <div class="diag-block" style="margin-bottom: 1.25rem;">
+        <div class="diag-block-header">
+          <div class="icon">🎯</div>
+          <h3>Proposta Central</h3>
+        </div>
+        <div class="diag-block-body">
+          <ul class="diag-list">
+            <li>Posicionar a Thereza como especialista em conteúdo — o perfil pessoal fala sobre conteúdo e alinha com a consultoria.</li>
+            <li>Perfil da agência vira portfólio: não precisa de esforço ativo de conteúdo, só de presença consistente.</li>
+            <li>Referência de estrutura: como a Giovana Donato constrói autoridade pelo perfil pessoal, não pelo perfil de agência.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diag-block" style="margin-bottom: 1.25rem;">
+        <div class="diag-block-header">
+          <div class="icon">🔄</div>
+          <h3>Estratégia de Comunidade (antes de vender)</h3>
+        </div>
+        <div class="diag-block-body">
+          <div class="funnel-steps" style="margin-top: 0.5rem;">
+            <div class="funnel-step">
+              <div class="funnel-step-line">
+                <div class="funnel-step-dot">1</div>
+                <div class="funnel-step-connector"></div>
+              </div>
+              <div class="funnel-step-content">
+                <h4>Workshop gratuito mensal</h4>
+                <p>Nos primeiros 3 meses. Atrai leads qualificados e gera autoridade visível antes de abrir vendas.</p>
+              </div>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-step-line">
+                <div class="funnel-step-dot">2</div>
+                <div class="funnel-step-connector"></div>
+              </div>
+              <div class="funnel-step-content">
+                <h4>Grupo no WhatsApp via Instant Ninja</h4>
+                <p>Participantes do workshop entram automaticamente no grupo. Meta: 200 pessoas no grupo.</p>
+              </div>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-step-line">
+                <div class="funnel-step-dot">3</div>
+                <div class="funnel-step-connector"></div>
+              </div>
+              <div class="funnel-step-content">
+                <h4>Da aula para a consultoria</h4>
+                <p>Meta: 50 pessoas por aula ao vivo, converter 10 em consultoria. Cada workshop vira um funil completo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-block">
+        <div class="diag-block-header">
+          <div class="icon">📦</div>
+          <h3>Esteira de Produtos Sugerida</h3>
+        </div>
+        <div class="diag-block-body">
+          <div class="funnel-steps" style="margin-top: 0.5rem;">
+            <div class="funnel-step">
+              <div class="funnel-step-line">
+                <div class="funnel-step-dot">→</div>
+                <div class="funnel-step-connector"></div>
+              </div>
+              <div class="funnel-step-content">
+                <h4>Infoproduto de entrada · R$69 – R$97</h4>
+                <p>Porta de entrada. Gera receita recorrente e qualifica leads para os próximos produtos.</p>
+              </div>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-step-line">
+                <div class="funnel-step-dot">→</div>
+                <div class="funnel-step-connector"></div>
+              </div>
+              <div class="funnel-step-content">
+                <h4>Produto intermediário · R$197</h4>
+                <p>Para quem quer avançar sem entrar na consultoria ainda. Aumenta o ticket médio da base.</p>
+              </div>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-step-line">
+                <div class="funnel-step-dot">→</div>
+                <div class="funnel-step-connector"></div>
+              </div>
+              <div class="funnel-step-content">
+                <h4>Consultoria</h4>
+                <p>Oferta principal atual. Posicionada para quem já passou pelos produtos anteriores ou tem dor clara.</p>
+              </div>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-step-line">
+                <div class="funnel-step-dot">→</div>
+              </div>
+              <div class="funnel-step-content">
+                <h4>Mentoria · longo prazo</h4>
+                <p>Topo da esteira. Para clientes que querem acompanhamento contínuo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRECIFICAÇÃO -->
+    <section id="precificacao">
+      <div class="section-header">
+        <p class="eyebrow">Números</p>
+        <h2>Precificação</h2>
+        <p>O diagnóstico da precificação atual e as metas definidas na sessão.</p>
+      </div>
+
+      <div class="diag-block" style="margin-bottom: 1.25rem;">
+        <div class="diag-block-header">
+          <div class="icon">⚠️</div>
+          <h3>O problema com a precificação atual</h3>
+        </div>
+        <div class="diag-block-body">
+          <ul class="diag-list">
+            <li>Precificação feita por terceiro, sem considerar os custos fixos da Thereza (água, internet, materiais).</li>
+            <li>Custos variáveis da equipe não estão mapeados corretamente.</li>
+            <li>Meta de faturamento não foi usada como base de cálculo.</li>
+            <li>Reserva de emergência atual: R$400–500/mês, sem percentual fixo. O correto é reservar 30% para imprevistos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top: 1.5rem;">
+        <p style="font-size: 0.82rem; color: var(--muted);">Metas de faturamento definidas na sessão</p>
+      </div>
+      <div class="pricing-goals">
+        <div class="pricing-goal-card">
+          <p class="periodo">3 meses</p>
+          <p class="valor">R$10k</p>
+          <p class="sub">Até setembro de 2026</p>
+        </div>
+        <div class="pricing-goal-card">
+          <p class="periodo">6 meses</p>
+          <p class="valor">R$15k</p>
+          <p class="sub">Até dezembro de 2026</p>
+        </div>
+        <div class="pricing-goal-card">
+          <p class="periodo">1 ano</p>
+          <p class="valor">R$20k</p>
+          <p class="sub">Junho de 2027</p>
+        </div>
+      </div>
+
+      <div class="diag-block" style="margin-top: 1rem;">
+        <div class="diag-block-header">
+          <div class="icon">📊</div>
+          <h3>Planilha de precificação — o que preencher</h3>
+        </div>
+        <div class="diag-block-body">
+          <ul class="diag-list">
+            <li>Todos os custos fixos (água, internet, ferramentas, assinaturas, espaço).</li>
+            <li>Custos variáveis da equipe por serviço entregue.</li>
+            <li>Horas trabalhadas por dia e dias por semana.</li>
+            <li>30% de reserva para imprevistos sobre o total.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMERCIAL -->
+    <section id="comercial">
+      <div class="section-header">
+        <p class="eyebrow">Processo</p>
+        <h2>Processo Comercial e Proposta</h2>
+        <p>Como o processo de venda precisa funcionar para aumentar o fechamento e reduzir retrabalho.</p>
+      </div>
+
+      <div class="diag-block" style="margin-bottom: 1rem;">
+        <div class="diag-block-header">
+          <div class="icon">🚫</div>
+          <h3>O que parar de fazer</h3>
+        </div>
+        <div class="diag-block-body">
+          <ul class="diag-list">
+            <li>Não enviar proposta por WhatsApp — é informal e devalua o serviço.</li>
+            <li>Não usar PDF fixo — cada cliente tem objetivo diferente, proposta genérica não converte.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diag-block" style="margin-bottom: 1rem;">
+        <div class="diag-block-header">
+          <div class="icon">✅</div>
+          <h3>Fluxo correto de atendimento</h3>
+        </div>
+        <div class="diag-block-body">
+          <div class="funnel-steps" style="margin-top: 0.5rem;">
+            <div class="funnel-step">
+              <div class="funnel-step-line">
+                <div class="funnel-step-dot">1</div>
+                <div class="funnel-step-connector"></div>
+              </div>
+              <div class="funnel-step-content">
+                <h4>Cliente preenche pré-formulário</h4>
+                <p>Antes de qualquer reunião. Serve para filtrar leads não-ideais e coletar contexto.</p>
+              </div>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-step-line">
+                <div class="funnel-step-dot">2</div>
+                <div class="funnel-step-connector"></div>
+              </div>
+              <div class="funnel-step-content">
+                <h4>Thereza monta a proposta antes da reunião</h4>
+                <p>Analisa as respostas e já chega na reunião com a proposta estruturada — não improvisa na hora.</p>
+              </div>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-step-line">
+                <div class="funnel-step-dot">3</div>
+              </div>
+              <div class="funnel-step-content">
+                <h4>Na primeira reunião, apresenta proposta A e B</h4>
+                <p>Duas versões já prontas: dá flexibilidade na negociação sem perder o controle do processo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-block">
+        <div class="diag-block-header">
+          <div class="icon">💡</div>
+          <h3>Regra de quantidade de posts</h3>
+        </div>
+        <div class="diag-block-body">
+          <ul class="diag-list">
+            <li>Quantidade de posts não é pacote fixo — ela é definida pelo objetivo do cliente.</li>
+            <li>Revisada a cada 3 meses conforme evolução da conta.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRÓXIMOS PASSOS -->
+    <section id="proximos-passos">
+      <div class="section-header">
+        <p class="eyebrow">Até a próxima sessão</p>
+        <h2>Próximos Passos</h2>
+        <p>Clique para marcar como concluído. Enviar tudo antes do dia 10 de julho.</p>
+      </div>
+
+      <div class="checklist" id="checklist">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <p class="check-label">Preencher a planilha de precificação e enviar para a Débora</p>
+            <p class="check-sub">Incluir todos os custos fixos, variáveis e horas trabalhadas. Enviar antes da próxima sessão.</p>
+          </div>
+          <span class="check-tag tag-thereza">Thereza</span>
+        </div>
+
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <p class="check-label">Enviar a esteira de serviços atual e a metodologia da consultoria</p>
+            <p class="check-sub">A Débora precisa do material para estruturar a esteira e o plano de ação completo.</p>
+          </div>
+          <span class="check-tag tag-thereza">Thereza</span>
+        </div>
+
+        <div class="check-item done" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <p class="check-label">Enviar diagnóstico, resumo da sessão e gravação</p>
+            <p class="check-sub">Débora envia até 27 de junho. Você já está lendo o diagnóstico agora.</p>
+          </div>
+          <span class="check-tag tag-debora">Débora</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIAIS -->
+    <section>
+      <div class="section-header">
+        <p class="eyebrow">Materiais</p>
+        <h2>Recursos da Consultoria</h2>
+        <p>Tudo que a Débora preparou para você em um só lugar.</p>
+      </div>
+      <a href="https://drive.google.com/drive/folders/1BcT3mr0rPmrIzf3oQl0kHlMx5cs6Mkn7?usp=drive_link" target="_blank" class="drive-banner" style="margin-bottom: 0.75rem;">
+        <div class="drive-icon">📁</div>
+        <div class="drive-info">
+          <strong>Pasta da Thereza — Google Drive</strong>
+          <p>Planilha de precificação, templates, material de apoio</p>
+        </div>
+        <span class="drive-arrow">↗</span>
+      </a>
+      <a href="https://app.notion.com/p/deborapimenta/Thereza-CONSULTORIA-38ba3e25d9b980c38271f1130871ae61?source=copy_link" target="_blank" class="drive-banner">
+        <div class="drive-icon">📋</div>
+        <div class="drive-info">
+          <strong>Quadro da Consultoria — Notion</strong>
+          <p>Acompanhe o progresso, atividades e próximos passos</p>
+        </div>
+        <span class="drive-arrow">↗</span>
+      </a>
+    </section>
+
+    <!-- PRÓXIMA SESSÃO -->
+    <section id="proxima-sessao">
+      <div class="section-header">
+        <p class="eyebrow">O que vem a seguir</p>
+        <h2>Sessão 2</h2>
+      </div>
+      <div class="next-session-card">
+        <div class="next-session-header">
+          <h3>Plano de Ação + Posicionamento</h3>
+          <span class="date-pill">10 de julho · 14h</span>
+        </div>
+        <div class="next-session-body">
+          <div class="agenda-item">
+            <span class="bullet">→</span>
+            <p>Revisão da planilha de precificação e ajuste de tabela de valores.</p>
+          </div>
+          <div class="agenda-item">
+            <span class="bullet">→</span>
+            <p>Estruturação da esteira de serviços com a metodologia da Thereza.</p>
+          </div>
+          <div class="agenda-item">
+            <span class="bullet">→</span>
+            <p>Definição do posicionamento e das mensagens centrais do perfil pessoal.</p>
+          </div>
+          <div class="agenda-item">
+            <span class="bullet">→</span>
+            <p>Plano de ação detalhado para os próximos 90 dias.</p>
+          </div>
+          <div class="agenda-item" style="margin-top: 0.25rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">
+            <span class="bullet">⚠</span>
+            <p style="color: var(--gold-soft);">Thereza deve enviar as atividades (planilha + esteira) antes de 10 de julho para a Débora conseguir estruturar o plano de ação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK FINAL -->
+    <section>
+      <div style="background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; display: flex; align-items: flex-start; gap: 1rem;">
+        <div style="font-size: 1.3rem; flex-shrink: 0; margin-top: 2px;">💬</div>
+        <div>
+          <p style="font-size: 0.88rem; font-weight: 600; color: var(--cream); margin-bottom: 0.35rem;">Me conta como foi!</p>
+          <p style="font-size: 0.82rem; color: var(--muted); line-height: 1.6;">Manda um textinho no WhatsApp me contando sua experiência da sessão de hoje — o que ficou claro, o que te animou, alguma dúvida que ficou ou qualquer coisa que queira compartilhar. Esse retorno é muito importante pra mim!</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Consultoria · <span>Débora Pimenta</span> × Thereza Siqueira · Sessão 1 · 26 jun 2026<br />
+    <span style="opacity: 0.5; display: block; margin-top: 0.3rem;">Documento gerado com Claude Cowork</span>
+  </footer>
+
+  <script>
+    function toggleCheck(el) {
+      el.classList.toggle('done');
+    }
+
+    // nav active on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+
+</body>
+</html>
